@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jigsaw Pro | Premium Puzzle Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">🧩</span>
+                <h1>Jigsaw<span>Pro</span></h1>
+            </div>
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="label">Time</span>
+                    <span id="timer" class="value">00:00</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Moves</span>
+                    <span id="moves" class="value">0</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" title="Toggle Theme">🌓</button>
+                <button id="leaderboard-btn" title="Leaderboard">🏆</button>
+                <button id="select-image-btn" title="Choose Image">🖼️</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="game-container">
+                <div id="puzzle-board" class="puzzle-board">
+                    <!-- Puzzle pieces will be rendered here -->
+                </div>
+                <div id="preview-overlay" class="hidden">
+                    <img id="preview-img" src="" alt="Preview">
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="shuffle-btn" class="btn primary">Shuffle</button>
+                <button id="hint-btn" class="btn secondary">Hint</button>
+                <button id="preview-toggle" class="btn secondary">Show Preview</button>
+                <button id="restart-btn" class="btn danger">Restart</button>
+            </div>
+        </main>
+
+        <!-- Image Selection Modal -->
+        <div id="modal-select" class="modal">
+            <div class="modal-content glass">
+                <button class="close-modal">&times;</button>
+                <h2>Choose a Puzzle</h2>
+                <div class="difficulty-selector">
+                    <h3>Difficulty</h3>
+                    <div class="difficulty-options">
+                        <button data-level="3" class="diff-opt active">Easy (3x3)</button>
+                        <button data-level="5" class="diff-opt">Medium (5x5)</button>
+                        <button data-level="8" class="diff-opt">Hard (8x8)</button>
+                        <button data-level="12" class="diff-opt">Extreme (12x12)</button>
+                    </div>
+                </div>
+                <div class="image-grid">
+                    <div class="image-option" data-src="assets/nature.png">
+                        <img src="assets/nature.png" alt="Nature">
+                        <span>Mountain Lake</span>
+                    </div>
+                    <div class="image-option" data-src="assets/cyberpunk.png">
+                        <img src="assets/cyberpunk.png" alt="Cyberpunk">
+                        <span>Neon City</span>
+                    </div>
+                    <div class="image-option" data-src="assets/cat.png">
+                        <img src="assets/cat.png" alt="Cat">
+                        <span>Cozy Kitten</span>
+                    </div>
+                    <label class="image-option upload-option">
+                        <input type="file" id="image-upload" accept="image/*" hidden>
+                        <div class="upload-placeholder">
+                            <span>📤</span>
+                            <span>Upload Own</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="compression-toggle">
+                    <label>
+                        <input type="checkbox" id="compress-toggle" checked> Auto-optimize image (recommended)
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Win Modal -->
+        <div id="modal-win" class="modal">
+            <div class="modal-content glass success">
+                <div class="win-icon">🎉</div>
+                <h2>Puzzle Completed!</h2>
+                <p>You solved it in <span id="final-time">00:00</span> with <span id="final-moves">0</span> moves.</p>
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="btn primary">Play Again</button>
+                    <button id="view-leaderboard-btn" class="btn secondary">Leaderboard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Modal -->
+        <div id="modal-leaderboard" class="modal">
+            <div class="modal-content glass">
+                <button class="close-modal">&times;</button>
+                <h2>🏆 Leaderboard</h2>
+                <div class="leaderboard-tabs">
+                    <button data-diff="3" class="active">3x3</button>
+                    <button data-diff="5">5x5</button>
+                    <button data-diff="8">8x8</button>
+                    <button data-diff="12">12x12</button>
+                </div>
+                <div id="leaderboard-list">
+                    <!-- Leaderboard entries -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio.js"></script>
+    <script src="utils.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
